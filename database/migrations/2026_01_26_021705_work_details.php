@@ -11,12 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('week_plans', function (Blueprint $table) {
+        Schema::create('work_details', function (Blueprint $table) {
             $table->id();
             $table->foreignId('works_id')->constrained('works')->onDelete('cascade');
-            $table->integer('minggu');
-            $table->decimal('nilai_rencana', 12, 4);
-            $table->timestamps();
+            $table->string('nama_rincian');
+            $table->decimal('volume', 8, 2);
+            $table->string('satuan');
+            $table->decimal('harga_satuan', 8, 2);
+            $table->text('keterangan');
         });
     }
 
@@ -25,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('week_plans');
+        Schema::dropIfExists('work_details');
     }
 };

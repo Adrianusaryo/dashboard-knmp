@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Input Rencana Proyek')
+@section('title', 'Input Adendum - Dashboard Pengawasan KNMP')
 
 @push('styles')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsuites/dist/jsuites.min.css" />
@@ -18,8 +18,7 @@
 
         #table-section {
             display: none;
-            margin-top: 2rem;
-            margin-bottom: 6rem;
+            margin: 20px 0px;
         }
 
         .jexcel>thead>tr>td,
@@ -29,6 +28,11 @@
             background-color: #2c3e50;
             color: white;
             font-weight: 400;
+            font-size: 12px;
+        }
+
+        .jdropdown-description {
+            font-size: 12px
         }
 
         .jdropdown-default .jdropdown-item:hover,
@@ -36,33 +40,36 @@
             background-color: #2c3e50;
             color: white;
         }
+
+        .jexcel>tbody>tr>td {
+            font-size: 12px
+        }
     </style>
 @endpush
 
 @section('content')
     <div class="container mt-4">
-        <div class="card p-4 shadow-sm border-0">
-            <h5 class="fw-bold mb-1">Manajemen Adendum</h5>
-            <p class="text-muted small mb-4">Dokumentasi dan Pengawasan Perubahan Ketentuan Kontrak.</p>
+        <div class="master-wrapper card p-4 shadow-sm border-0">
+            <h6 class="fw-bold mb-1">Manajemen Adendum</h6>
+            <p class="text-muted tagline mb-4">Dokumentasi dan Pengawasan Perubahan Ketentuan Kontrak.</p>
             <div class="row g-3">
                 <div class="col-md-3">
                     <input type="hidden" id="contract_locations_id" value="{{ $id }}">
-                    <label class="form-label fw-bold small">Nomor Adendum</label>
-                    <input type="text" id="nomor_adendum" class="form-control form-control-lg" autocomplete="off"
+                    <label class="form-label-custom">Nomor Adendum</label>
+                    <input type="text" id="nomor_adendum" class="form-control" autocomplete="off"
                         placeholder="Nomor Adendum">
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label fw-bold small">Nilai Kontrak</label>
-                    <input type="text" id="nilai_kontrak" class="form-control form-control-lg" autocomplete="off"
+                    <label class="form-label-custom">Nilai Kontrak</label>
+                    <input type="text" id="nilai_kontrak" class="form-control" autocomplete="off"
                         placeholder="100.000.000">
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label fw-bold small">Durasi (Minggu)</label>
-                    <input type="number" id="input_minggu" class="form-control form-control-lg" autocomplete="off"
-                        placeholder="12">
+                    <label class="form-label-custom">Durasi (Minggu)</label>
+                    <input type="number" id="input_minggu" class="form-control" autocomplete="off" placeholder="12">
                 </div>
                 <div class="col-md-3 d-flex align-items-end">
-                    <button class="btn btn-dark w-100 fw-medium" onclick="createTable()">
+                    <button class="btn-submit" onclick="createTable()">
                         <i class="bi bi-table me-2"></i>Buat Tabel
                     </button>
                 </div>
@@ -70,15 +77,15 @@
         </div>
 
         <div id="table-section">
-            <div class="card p-4 shadow-sm border-0">
-                <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="master-wrapper card p-4 shadow-sm border-0">
+                <div class="d-flex justify-content-between align-items-center mb-2">
                     <div>
-                        <h5 class="fw-bold mb-1">Alokasi Adendum Rencana Mingguan</h5>
-                        <p class="text-muted small mb-0">Sinkronisasi Distribusi Bobot dan Penjadwalan Kerja Pasca
+                        <h6 class="fw-bold mb-1">Alokasi Adendum Rencana Mingguan</h6>
+                        <p class="text-muted tagline">Sinkronisasi Distribusi Bobot dan Penjadwalan Kerja Pasca
                             Penyesuaian Kontrak.</p>
                     </div>
-                    <button id="btnSimpan" class="btn btn-dark fw-medium " onclick="saveData()"><i
-                            class="bi bi-floppy me-2"></i>Simpan Data</button>
+                    <button id="btnSimpan" class="btn-submit" onclick="saveData()"><i class="bi bi-floppy me-2"></i>Simpan
+                        Data</button>
                 </div>
 
                 <div class="table-responsive-jss">

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('contracts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('master_periods_id')->nullable()->constrained('master_periods')->onDelete('set null');
-            $table->string('nama_kegiatan');
+            $table->string('nama_kegiatan')->nullable();
             $table->string('nomor_kontrak')->unique();
             $table->decimal('nilai_kontrak', 20, 2);
             $table->string('nama_ppk');

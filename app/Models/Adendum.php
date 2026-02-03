@@ -9,11 +9,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Adendum extends Model
 {
     protected $table = 'adendums';
-    protected $fillable = ['contract_locations_id', 'nomor_adendum', 'nilai_kontrak_adendum', 'total_minggu'];
+
+    protected $fillable = ['locations_id', 'nomor_adendum', 'nilai_kontrak_adendum', 'total_minggu'];
 
     public function location(): BelongsTo
     {
-        return $this->belongsTo(ContractLocation::class, 'contract_locations-id');
+        return $this->belongsTo(ContractLocation::class, 'locations_id');
     }
 
     public function works(): HasMany

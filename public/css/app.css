@@ -1,45 +1,190 @@
 /* public/css/style.css */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-:root {
-    --primary: #2c3e50;
-    --secondary: #2f3f49;
-    --bg-light: #f4f7f6;
-    --white: #ffff;
 
-    /* Table & Border Colors */
-    --border-color: #e9ecef;
-    --table-head-bg: #f8fafc;
-    --table-border: #f1f5f9;
-    --table-row-hover: #fdfdfd;
+/* ==========================================================================
+   1. IMPORTS & VARIABLES
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+:root {
+    /* Brand Colors */
+    --clr-primary: #2c3e50;
+    --clr-secondary: #2f3f49;
+    --clr-white: #ffffff;
+
+    /* Background Colors */
+    --bg-main: #f4f7f6;
+    --bg-input: #f8fafc;
 
     /* Text Colors */
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --text-header: #475569;
-    --text-id: #94a3b8;
+    --txt-main: #1e293b;
+    --txt-muted: #64748b;
+    --txt-header: #475569;
+    --txt-id: #94a3b8;
+
+    /* Status Colors */
+    --clr-success-txt: #27ae60;
+    --clr-success-brd: #2ecc71;
+    --clr-pending-txt: #7f8c8d;
+    --clr-pending-brd: #95a5a6;
+    --clr-danger: #ef4444;
+    --clr-warning: #ffc107;
+
+    /* Table & Borders */
+    --brd-color: #e9ecef;
+    --brd-table: #f1f5f9;
+    --bg-table-head: #f8fafc;
+    --bg-table-hover: #fdfdfd;
+
+    /* Scrollbar */
+    --scrb-color: #cbd5e1;
+
+    /* Layout Sizes */
+    --sidebar-width: 240px;
 }
 
+/* ==========================================================================
+   2. BASE STYLES
+   ========================================================================== */
 body {
-    background-color: var(--bg-light);
+    background-color: var(--bg-main);
     font-family: "Poppins", sans-serif !important;
     font-size: 1rem;
+    color: var(--txt-main);
 }
 
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrb-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--clr-primary);
+}
+
+/* ==========================================================================
+   3. LAYOUT (Sidebar & Main Content)
+   ========================================================================== */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--clr-white);
+    border-right: 1px solid #e2e8f0;
+    z-index: 1000;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 1.2rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.sidebar-brand {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--clr-primary);
+    text-decoration: none;
+    line-height: 1.2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.sidebar-brand small {
+    display: block;
+    margin-top: 4px;
+}
+
+.sidebar-nav {
+    padding: 1rem 0.75rem;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar for Sidebar */
+.sidebar-nav::-webkit-scrollbar,
+#offCanvasContent::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb,
+#offCanvasContent::-webkit-scrollbar-thumb {
+    background: var(--scrb-color);
+    border-radius: 10px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb:hover,
+#offCanvasContent::-webkit-scrollbar-thumb:hover {
+    background: var(--clr-primary);
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   4. COMPONENTS (Cards & Navigation)
+   ========================================================================== */
 .content-card {
-    background: var(--white);
-    border: 1px solid var(--border-color);
+    background: var(--clr-white);
+    border: 1px solid var(--brd-color);
     border-radius: 0 0 8px 8px;
     padding: 25px;
     min-height: 500px;
 }
 
 .master-wrapper {
-    background: var(--white);
-    margin: 4rem 0px;
-    padding: 2rem 3rem;
-    border-radius: 2rem;
+    background: var(--clr-white);
+    padding: 2rem 2rem;
+    border-radius: 1rem;
 }
 
+.nav-custom-link {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    color: var(--clr-pending-txt);
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+    transition: all 0.2s;
+    border-radius: 10px;
+}
+
+.nav-custom-link i {
+    font-size: 13px;
+    margin-right: 0.75rem;
+}
+
+.nav-custom-link:hover {
+    background: #f1f5f9;
+    color: var(--clr-primary);
+}
+
+.nav-custom-link.active {
+    background: var(--clr-primary);
+    color: var(--clr-white) !important;
+}
+
+.custom-sidebar-tag {
+    font-size: 12px;
+}
+
+/* ==========================================================================
+   5. TABLES & PAGINATION
+   ========================================================================== */
 .table-custom {
     width: 100%;
     border-collapse: separate;
@@ -47,156 +192,73 @@ body {
 }
 
 .table-custom thead th {
-    background-color: var(--table-head-bg);
-    color: var(--text-header);
-    font-weight: 700;
-    font-size: 11px;
+    background-color: var(--bg-table-head);
+    color: var(--txt-header);
+    font-weight: 600;
+    font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 1px;
     padding: 1rem;
-    border-bottom: 2px solid var(--table-border);
-    border-top: 1px solid var(--table-border);
+    border-bottom: 2px solid var(--brd-table);
+    border-top: 1px solid var(--brd-table);
 }
 
 .table-custom tbody td {
     padding: 16px;
-    border-bottom: 1px solid var(--table-head-bg);
+    border-bottom: 1px solid var(--bg-table-head);
     vertical-align: middle;
     transition: all 0.2s;
 }
 
 .table-custom tbody tr:hover td {
-    background-color: var(--table-row-hover);
-    color: var(--secondary);
+    background-color: var(--bg-table-hover);
+    color: var(--clr-secondary);
 }
-
-.text-id {
-    font-family: "Monaco", "Consolas", monospace;
-    color: var(--text-id);
-    font-size: 1rem;
-}
-
-/* Content Styling */
-.work-name {
-    font-weight: 600;
-    color: var(--text-main);
-    font-size: 14px;
-    margin-bottom: 4px;
-    display: block;
-}
-
-.work-description {
-    color: var(--text-muted);
-    font-size: 13px;
-    line-height: 1.5;
-    display: block;
-}
-
-/* Action Buttons Minimalist */
-.action-group {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-}
-
-.btn-table-action {
-    width: 35px;
-    height: 35px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--table-border);
-    background: var(--white);
-    color: var(--text-muted);
-    transition: all 0.2s;
-    text-decoration: none;
-}
-
-.btn-table-action:hover {
-    border-color: var(--secondary);
-    color: var(--secondary);
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-}
-
-.btn-table-action.btn-del:hover {
-    border-color: #ef4444;
-    color: #ef4444;
-}
-
-.btn-add-master {
-    background: var(--primary);
-    color: var(--white);
-    border: none;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 13px;
-    transition: 0.3s;
-}
-
-.btn-detail {
-    background: var(--primary);
-    color: var(--white);
-    border: none;
-    padding: 8px 12px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.btn-add-master:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
-}
-
-.bg-primary,
-.btn-primary {
-    background-color: var(--primary) !important;
-}
-
-/* Pagination */
 
 .ams-pagination .pagination {
     margin-bottom: 0;
-    gap: 4px;
+    gap: 3px;
 }
 
 .ams-pagination .page-link {
-    padding: 6px 12px;
+    padding: 4px 10px;
     border-radius: 6px !important;
-    font-size: 13px;
-    color: #64748b;
-    border: 1px solid #e2e8f0;
-    background-color: #ffffff;
+    font-size: 12px;
+    color: var(--clr-pending-txt);
+    border: 1px solid var(--brd-color);
+    background-color: var(--clr-white);
     transition: 0.2s;
 }
 
 .ams-pagination .page-item.active .page-link {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    color: #ffffff;
+    background-color: var(--clr-primary);
+    border-color: var(--clr-primary);
+    color: var(--clr-white);
 }
 
 .ams-pagination .page-link:hover {
     background-color: #f8fafc;
-    border-color: var(--secondary);
-    color: var(--secondary);
+    border-color: var(--clr-secondary);
+    color: var(--clr-secondary);
 }
 
-/* Modal Styles */
-
+/* ==========================================================================
+   6. FORMS, MODALS & BUTTONS
+   ========================================================================== */
 .custom-modal {
     border-radius: 20px !important;
     overflow: hidden;
 }
 
+.modal-title {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
 .icon-box {
-    width: 45px;
-    height: 45px;
-    color: var(--primary);
+    width: 35px;
+    height: 35px;
+    color: var(--clr-primary);
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -204,12 +266,11 @@ body {
     font-size: 1.2rem;
 }
 
-/* Label & Input Styling */
 .form-label-custom {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #475569;
-    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--clr-primary);
+    margin-bottom: 6px;
     display: block;
 }
 
@@ -222,56 +283,169 @@ body {
 .input-group-modern i {
     position: absolute;
     left: 15px;
-    color: #94a3b8;
-    font-size: 1rem;
+    color: var(--clr-pending-txt);
+    font-size: 12px;
 }
 
 .input-group-modern .form-control {
-    padding-left: 45px;
+    padding-left: 35px;
 }
 
 .form-control {
     border: 1.5px solid #e2e8f0;
     border-radius: 12px !important;
-    padding: 9px 12px;
-    font-size: 0.95rem;
+    padding: 7px 10px;
+    font-size: 12px;
     transition: all 0.3s ease;
-    background-color: #f8fafc;
+    background-color: var(--bg-input);
+    font-weight: 300 !important;
 }
 
 .form-control:focus {
-    background-color: #fff;
-    border-color: var(--primary-ams);
-    box-shadow: 0 0 0 4px rgba(var(--primary-ams-rgb), 0.1);
-    color: #1e293b;
+    background-color: var(--clr-white);
+    border-color: var(--clr-primary);
+    box-shadow: 0 0 0 4px rgba(44, 62, 80, 0.1);
+    color: var(--txt-main);
 }
 
 .textarea-modern {
     resize: none;
-    background-color: #f8fafc;
+    background-color: var(--bg-input);
 }
 
-/* Button Styling */
-.btn-save-custom {
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 0.9rem;
+/* Action Buttons */
+.action-group {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+}
+
+.btn-table-action {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    justify-content: center;
+    border: 1px solid var(--brd-table);
+    background: var(--clr-white);
+    color: var(--txt-muted);
+    transition: all 0.2s;
+    text-decoration: none;
+    font-size: 12px;
 }
 
-.btn-save-custom:hover {
-    background: var(--primary);
-    color: white;
+.btn-table-action:hover {
+    border-color: var(--clr-secondary);
+    color: var(--clr-secondary);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-table-action.btn-delete:hover {
+    border-color: var(--clr-danger);
+    color: var(--clr-danger);
+}
+
+.btn-table-action.btn-edit:hover {
+    border-color: var(--clr-warning);
+    color: var(--clr-warning);
+}
+
+.btn-save-custom,
+.btn-add-master,
+.btn-detail,
+.btn-submit {
+    background: var(--clr-primary);
+    color: var(--clr-white);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-weight: 400;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+}
+
+.btn-detail {
+    padding: 6px 8px;
+}
+
+.btn-save-custom:hover,
+.btn-add-master:hover,
+.btn-detail:hover {
+    opacity: 0.9;
     transform: translateY(-2px);
-    box-shadow: 0 10px 15px -3px rgba(var(--primary-rgb), 0.3);
+    box-shadow: 0 10px 15px -3px rgba(44, 62, 80, 0.3);
+    color: var(--clr-white);
+    background-color: var(--clr-primary);
 }
 
 .btn-save-custom:active {
     transform: translateY(0);
+}
+
+.modal-header .btn-close {
+    font-size: 13px;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   7. UTILITIES & BADGES
+   ========================================================================== */
+.badge-status {
+    font-size: 9px;
+    border-radius: 50px;
+    background-color: var(--clr-white);
+    padding: 4px 12px;
+    font-weight: 500;
+    border: 1.5px solid transparent;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.badge-status.is-filled,
+.badge-status.is-adendum {
+    color: var(--clr-success-txt);
+    border-color: var(--clr-success-brd);
+}
+
+.badge-status.no-filled,
+.badge-status.no-adendum {
+    color: var(--clr-pending-txt);
+    border-color: var(--clr-pending-brd);
+}
+
+.work-name {
+    font-weight: 500;
+    color: var(--txt-main);
+    font-size: 10px;
+    margin-bottom: 3px;
+    display: block;
+}
+
+.work-description {
+    color: var(--txt-muted);
+    font-size: 10px;
+    line-height: 1.5;
+    display: block;
+}
+
+.text-id {
+    font-family: "Monaco", "Consolas", monospace;
+    color: var(--txt-id);
+    font-size: 12px;
+}
+
+.text-primary {
+    color: var(--clr-primary) !important;
+}
+.bg-primary,
+.btn-primary {
+    background-color: var(--clr-primary) !important;
+}
+.tagline {
+    font-size: 11px;
 }

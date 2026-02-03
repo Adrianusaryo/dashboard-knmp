@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Contract;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class ContractSeeder extends Seeder
@@ -19,7 +18,7 @@ class ContractSeeder extends Seeder
                 'nilai_kontrak' => 11208847000 + 10996758000,
                 'nama_ppk' => 'Rustam Abdullah, S.St.Pi, M.Si',
                 'unit_kerja' => 'PPN Kwandang',
-                'konstruksi' => 'PT.  Nila Nasra Nina',
+                'konstruksi' => 'PT. Nila Nasra Nina',
                 'tanggal_kontrak' => '2025-09-11',
                 'nomor_spmk' => 'B.5259/DJPT.6/PI.420/PPK/IX/2025',
                 'tanggal_spmk' => '2025-09-11',
@@ -116,7 +115,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.5058/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  15772867000  + 6751150000  + 17960451000 + 8951000000 + 15144232000 + 10445009000 + 12515291000,
+                'nilai_kontrak' => 15772867000 + 6751150000 + 17960451000 + 8951000000 + 15144232000 + 10445009000 + 12515291000,
                 'nama_ppk' => 'Mahrus, S.St.Pi, M.Si',
                 'unit_kerja' => 'Direktorat  Perlindungan dan Pemberdayaan Nelayan',
                 'konstruksi' => 'PT. Adhi Karya (Persero) Tbk.',
@@ -126,7 +125,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.5057/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  11879738000  + 13625679000,
+                'nilai_kontrak' => 11879738000 + 13625679000,
                 'nama_ppk' => 'Recky Pangemanan,S.St.Pi, M.Si',
                 'unit_kerja' => 'PPN Tual',
                 'konstruksi' => 'PT. Adhi Karya (Persero) Tbk.',
@@ -136,7 +135,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.5860/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  10697084000  + 11036660000,
+                'nilai_kontrak' => 10697084000 + 11036660000,
                 'nama_ppk' => 'Hariadi Eko Hantoro, SH',
                 'unit_kerja' => 'PPN Palabuhan Ratu',
                 'konstruksi' => 'PT. Wirakarsa Konstruksi',
@@ -146,7 +145,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.5254/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  12222568000  + 10439123000 + 9197709000 + 17909346000,
+                'nilai_kontrak' => 12222568000 + 10439123000 + 9197709000 + 17909346000,
                 'nama_ppk' => 'Heri Purwanto, S.E,M.Si',
                 'unit_kerja' => 'PPN Karangantu',
                 'konstruksi' => 'PT. Naurah Dinamika Nusantara',
@@ -156,7 +155,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.5324/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  13263235000  + 12024191000 + 9197709000 + 17909346000,
+                'nilai_kontrak' => 13263235000 + 12024191000 + 9197709000 + 17909346000,
                 'nama_ppk' => 'Bayu Eko Wibowo, S.ST.Pi',
                 'unit_kerja' => 'PPS Bungus',
                 'konstruksi' => 'PT. Karsa Prabala',
@@ -166,7 +165,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.5053/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  9017401000  + 7872076000 + 12070140000 + 14664846000 + 12796092000,
+                'nilai_kontrak' => 9017401000 + 7872076000 + 12070140000 + 14664846000 + 12796092000,
                 'nama_ppk' => 'Mahrus, S.St.Pi, M.Si',
                 'unit_kerja' => 'Direktorat  Perlindungan dan Pemberdayaan Nelayan',
                 'konstruksi' => 'PT. Adhi Karya (Persero) Tbk.',
@@ -176,7 +175,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.5061/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  9041710369.43  + 12611994650.81,
+                'nilai_kontrak' => 9041710369.43 + 12611994650.81,
                 'nama_ppk' => 'Mahrus, S.St.Pi, M.Si',
                 'unit_kerja' => 'Direktorat  Perlindungan dan Pemberdayaan Nelayan',
                 'konstruksi' => 'PT. Aisha Bangun Raya',
@@ -186,7 +185,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.4456/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  10725000000,
+                'nilai_kontrak' => 10725000000,
                 'nama_ppk' => 'Mahrus, S.St.Pi, M.Si',
                 'unit_kerja' => 'Direktorat  Perlindungan dan Pemberdayaan Nelayan',
                 'konstruksi' => 'CV. Clara Benefecia',
@@ -196,7 +195,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.5059/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  13810227000 + 13878104000 + 12960473000,
+                'nilai_kontrak' => 13810227000 + 13878104000 + 12960473000,
                 'nama_ppk' => 'Heru Ali Fadjar, S.Pi',
                 'unit_kerja' => 'PPN Ternate',
                 'konstruksi' => 'PT. Adhi Karya (Persero) Tbk.',
@@ -206,7 +205,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.5291/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  14060472000 + 10485256000,
+                'nilai_kontrak' => 14060472000 + 10485256000,
                 'nama_ppk' => 'Mukhtar, A.Pi, M.Si',
                 'unit_kerja' => 'PPS Kendari',
                 'konstruksi' => 'PT. Wirabaya Nusantara Permai',
@@ -216,7 +215,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.5065/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  10576798000 + 10551236000,
+                'nilai_kontrak' => 10576798000 + 10551236000,
                 'nama_ppk' => 'Anam Tofani, S.Pi, M.Si',
                 'unit_kerja' => 'PPN Pemangkat',
                 'konstruksi' => 'PT. Duta Tunggal Jaya',
@@ -226,7 +225,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.4555/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  14008144000 + 13949510000,
+                'nilai_kontrak' => 14008144000 + 13949510000,
                 'nama_ppk' => 'Recky Pangemanan,S.St.Pi, M.Si',
                 'unit_kerja' => 'PPN Tual',
                 'konstruksi' => 'PT. Artamakmur Permai',
@@ -236,7 +235,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.6064/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  13187057000 + 13742937000,
+                'nilai_kontrak' => 13187057000 + 13742937000,
                 'nama_ppk' => 'Bayu Eko Wibowo, S.ST.Pi ',
                 'unit_kerja' => 'PPS Bungus',
                 'konstruksi' => 'PT. Indopenta Bumi Permai',
@@ -246,7 +245,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.6754/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  10252411000,
+                'nilai_kontrak' => 10252411000,
                 'nama_ppk' => 'Akhmad Marjuqi, S.Kom',
                 'unit_kerja' => 'PPN Brondong',
                 'konstruksi' => 'CV Cendana Indah ',
@@ -256,7 +255,7 @@ class ContractSeeder extends Seeder
             ],
             [
                 'nomor_kontrak' => 'B.5263/DJPT.6/PI.420/PPK/IX/2025',
-                'nilai_kontrak' =>  13373065000 + 12740035000 + 10703510776,
+                'nilai_kontrak' => 13373065000 + 12740035000 + 10703510776,
                 'nama_ppk' => 'Ir. Nurmaida Silaen, M.Si',
                 'unit_kerja' => 'PPS Belawan',
                 'konstruksi' => 'PT. Viola Cipta Mahakarya ',
